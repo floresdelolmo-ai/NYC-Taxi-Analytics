@@ -1,0 +1,10 @@
+# Mac OS junk
+.DS_Store
+
+# Power BI temporary files
+*.pbix.tmp
+*.pbit
+
+# Large Data files (Optional: if you have csvs inside)
+*.csv
+*.parquet
