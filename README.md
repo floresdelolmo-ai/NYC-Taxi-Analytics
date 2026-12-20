@@ -19,6 +19,12 @@ El dataset utilizado es el registro oficial de viajes de la **NYC Taxi & Limousi
 * **UI de Alto Contraste:** Dashboard estilo Cyberpunk accesible para usuarios con daltonismo.
 * **DAX Avanzado:** KPIs dinámicos para Ingresos, Viajes y Distancia Media.
 
+### ⚖️ Decisiones de Modelado y Calidad de Datos
+
+* **Grano y trazabilidad:** el modelo se orienta a un grano de **un registro por viaje** en la tabla de hechos, respaldado por dimensiones conformadas (calendario, zonas/ubicaciones y tipología). En un entorno productivo, los registros anómalos (distancias ≤ 0, tarifas incoherentes o fechas fuera de rango) se derivan a una tabla de cuarentena/auditoría en lugar de borrarse sin rastro.
+* **Por qué PySpark frente a SQL o Power Query:** se eligió **PySpark** en Fabric para estandarizar esquemas, aplicar reglas de depuración reproducibles y escalar el procesado antes de publicar en Gold, evitando duplicar lógica de limpieza en Power Query o en el propio informe.
+* **Ordenación semántica:** preparar `Month_Number` desde el ETL facilita el modelo, pero la ordenación real del mes en los visuales debe configurarse explícitamente en el modelo semántico (*Ordenar por columna*) sobre `Month_Name`.
+
 ### 💡 Retos y Soluciones Técnicas
 #### 1️⃣ Calidad y Limpieza de Datos (El reto de los "Datos Sucios") 🧹
 **Reto:** Los datos brutos contenían distancias negativas, registros con coste cero y formatos inconsistentes.
@@ -56,6 +62,12 @@ The dataset used in this project is the **official NYC Taxi & Limousine Commissi
 * **Star Schema Modeling:** Transformed flat files into a Fact/Dimension model.
 * **High-Contrast UI:** Cyberpunk-style dashboard accessible for color-blind users.
 * **Advanced DAX:** Dynamic KPIs for Revenue, Trips, and Average Distance.
+
+### ⚖️ Modeling & Data Quality Decisions
+
+* **Grain and lineage:** the semantic model targets a **one-row-per-trip** fact grain paired with conformed dimensions (calendar, zones/locations, attributes). In production, invalid records (non-positive distances, inconsistent fares, or out-of-range timestamps) should be routed to a quarantine/audit table rather than silently dropped.
+* **Why PySpark over SQL or Power Query:** **PySpark** in Fabric provides reproducible cleansing rules and scalable transformations across Bronze/Silver/Gold, avoiding scattered transformation logic inside Power Query or report-level queries.
+* **Semantic sorting note:** generating `Month_Number` upstream prepares the data, while chronological display of `Month_Name` still requires explicit *Sort by Column* configuration in the semantic model.
 
 ### 💡 Challenges & Technical Solutions
 #### 1️⃣ Data Quality & Cleaning (The "Dirty Data" Challenge) 🧹
